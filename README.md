@@ -119,7 +119,10 @@ of the agreement body and Exhibit A only — Exhibits B and C are omitted.
   ambiguous), a follow-up choice of which excerpt states the first release
   (asked only after a confident decision, worded for the chosen answer),
   and a yes/no gate on whether the client's letter proposes exactly one
-  payment change. The review page shows Jev's probabilities for every
+  payment change. It also cross-checks what the OpenRouter model copied:
+  whether each escrow release is conditional, whether the client's letter
+  proposes the extracted change, and, for the Aviat contract, each payment
+  term against its own quote and which clause states the term dates. The review page shows Jev's probabilities for every
   option. An answer below 0.80 confidence, or an "ambiguous" choice, goes
   to human review. Jev only decides; text extraction (the escrow schedule,
   the client's terms) and the counteroffer search use the OpenRouter model,
@@ -145,7 +148,8 @@ of the agreement body and Exhibit A only — Exhibits B and C are omitted.
   human review. Every round (candidates, worker, results and the model's
   note on why it moved on) is on the review page.
 - **Box watcher** (`src/watch/`): while the coordinator is awake it checks
-  the Box folder's file versions every 60 s. A new version marks approved
+  each contract's Box folder (`caveat_TEST` for Twin Vee, `caveat_AVIAT`
+  for Aviat) for file version changes every 60 s. A new version marks approved
   and reviewable runs on the old version `stale` and starts a new run that
   re-asks the model only when the text it would see has changed. Unchanged
   answers are carried forward with a pointer to the run they came from, and
@@ -171,8 +175,8 @@ of the agreement body and Exhibit A only — Exhibits B and C are omitted.
 
 ## What is live, synthetic, or assumed
 
-- **Live**: the three source PDFs in the Box test folder (text renderings of
-  the public EDGAR exhibits below), the Jev decisions through the TypeSafeAI
+- **Live**: the source PDFs in the two Box folders (text renderings of
+  the public EDGAR exhibits below: three for Twin Vee, two for Aviat), the Jev decisions through the TypeSafeAI
   connector, the extraction and search calls through OpenRouter, the
   deterministic cash runner, the counteroffer search on the worker Sprites,
   the Box watcher, the web app, and the export-time recheck that detects Box
