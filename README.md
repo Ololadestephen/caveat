@@ -6,7 +6,9 @@ deterministic cash-flow model before anyone signs. Every run ends in a
 receipt that a human must approve; the export is a draft counteroffer note —
 never sent, never legal advice.
 
-**Demo video (1 min 52 s):** https://youtu.be/tmyJL_PotMQ
+**Demo video (1 min 52 s):** https://youtu.be/8_njKVRkssk
+
+**Launch post:** https://x.com/Stephenololade/status/2126975642776264934
 
 Built for [Fly.io Hacksgiving](https://fly.io/hacksgiving/) (Nov 23–29, 2026).
 It runs on Fly.io Sprites (one coordinator and two isolated worker Sprites) and
